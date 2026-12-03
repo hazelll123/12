@@ -62,14 +62,14 @@ function Back({ onClick }: { onClick: () => void }) {
   );
 }
 export function MymyKakao(p: SkinProps) {
-  const [tab, setTab] = useSkinState<string>(p, "mymyTab", "聊天"),
+  const [tab, setTab] = useSkinState<string>(p, "mymyTab", "好友"),
     [sent, setSent] = useSkinState<string[]>(p, "mymyKktSent", []),
     [draft, setDraft] = useState(""),
     [query, setQuery] = useState(""),
     [menu, setMenu] = useState(false);
   const list = grouped(p.items),
     messages = [
-      ...p.items.filter((i) => i.title === p.thread),
+      ...p.items.filter((i) => i.title === p.thread && i.meta.contactOnly !== "true"),
       ...sent.flatMap((raw, index) => {
         try {
           const entry: unknown = JSON.parse(raw);
