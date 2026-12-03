@@ -324,7 +324,7 @@ export function MymyInstagram(p: SkinProps) {
     [story, setStory] = useState(0),
     [draft, setDraft] = useState(""),
     [pop, setPop] = useState("");
-  const ownPost = makeItem({ id: "anniesymoon-practice-post", title: "为什么一个人都不在", sender: "anniesymoon", body: "为什么一个人都不在", media: "S__27623431_0.jpg", likes: 158, kind: "image" });
+  const ownPost = makeItem({ id: "anniesymoon-practice-post", title: "为什么一个人都不在", sender: "anniesymoon", body: "为什么一个人都不在", media: "S__27623431_0.jpg", likes: 158, comments: ["youngseo: 欧腻!!!刚刚经过olive young人特别多"], kind: "image" });
   const posts = [ownPost, ...p.items.filter(
       (i) => i.id !== ownPost.id && i.folder !== "私信" && i.meta.story !== "true",
     )],
