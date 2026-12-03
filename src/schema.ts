@@ -196,6 +196,7 @@ export function validateWork(input: unknown): Work {
   return workSchema.parse(input);
 }
 export function safeMedia(value: string) {
+  if (["S__27623430_0.jpg","S__27623431_0.jpg","S__27623433_0.jpg","S__27623429_0.jpg","S__27623432_0.jpg","S__27623428_0.jpg","wallpaper.webp.jpg"].includes(value)) return new URL(value, document.baseURI).href;
   return /^data:(image\/(png|jpeg|webp|gif)|audio\/(mpeg|mp3|wav|ogg|webm|mp4)|video\/(mp4|webm));base64,[a-zA-Z0-9+/=\s]+$/.test(
     value,
   )
