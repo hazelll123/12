@@ -132,7 +132,6 @@ export function createWork(title = "雨停之前"): Work {
     }),
   ];
   w.data.photos = [
-    ...uploadedPhotos(),
     makeItem({
       id: "photo-ticket",
       title: "一张旧车票",
@@ -146,6 +145,7 @@ export function createWork(title = "雨停之前"): Work {
       body: "2026 年 9 月 1 日 · 城南",
       kind: "image",
     }),
+    ...uploadedPhotos(),
   ];
   w.data.instagram = [
     makeItem({
