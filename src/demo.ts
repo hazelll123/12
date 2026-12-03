@@ -1,5 +1,12 @@
 import { makeItem, uid, type Work } from "./schema";
 import { registry } from "./registry";
+import storyTemplate from "../stories/template/story.json";
+export function uploadedPhotos() {
+  return ["S__27623430_0.jpg","S__27623431_0.jpg","S__27623433_0.jpg","S__27623429_0.jpg","S__27623432_0.jpg","S__27623428_0.jpg","wallpaper.webp.jpg"].map((media, i) => makeItem({ id: "uploaded-photo-" + i, title: "照片 " + (i + 1), body: "", kind: "image", media }));
+}
+export function kakaoContact() {
+  return makeItem({ id: "kakao-chae-won", title: "이채원", sender: "이채원", avatar: "S__27623434.webp", body: "", time: "", meta: { contactOnly: "true" } });
+}
 export function createWork(title = "雨停之前"): Work {
   const w: Work = {
     formatVersion: 1,
@@ -12,8 +19,8 @@ export function createWork(title = "雨停之前"): Work {
     updatedAt: Date.now(),
     phone: {
       owner: "林知夏",
-      passcode: "",
-      wallpaper: "sage",
+      passcode: storyTemplate.phone.passcode,
+      wallpaper: storyTemplate.phone.wallpaper,
       theme: "light",
       time: "09:41",
       battery: 86,
@@ -37,6 +44,7 @@ export function createWork(title = "雨停之前"): Work {
       folder:
         ![
           "appstore",
+          "kakao",
           "wechat",
           "photos",
           "notes",
@@ -86,6 +94,7 @@ export function createWork(title = "雨停之前"): Work {
         folder: a.tabs[0],
       }),
     ];
+  w.data.kakao = [kakaoContact()];
   w.data.wechat = [
     makeItem({
       id: "wx1",
@@ -141,6 +150,7 @@ export function createWork(title = "雨停之前"): Work {
       body: "2026 年 9 月 1 日 · 城南",
       kind: "image",
     }),
+    ...uploadedPhotos(),
   ];
   w.data.instagram = [
     makeItem({

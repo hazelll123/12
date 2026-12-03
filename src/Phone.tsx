@@ -64,6 +64,7 @@ import {
 } from "./schema";
 import { dispatch, choose, visible, advance } from "./engine";
 import { db } from "./persistence";
+import { uploadedPhotos, kakaoContact } from "./demo";
 export function AppIcon({
   id,
   name,
@@ -318,7 +319,17 @@ function PhoneRuntime({
     >
       <KeyboardContext.Provider value={setKeyboard}>
         <div
-          className={`phone-screen wallpaper-${work.phone.wallpaper} ${locked ? "is-locked" : ""} ${app ? "in-app" : ""} ${keyboard ? "keyboard-open" : ""}`}
+          className={`phone-screen wallpaper-${(work.phone.wallpaper.startsWith("data:image/") || work.phone.wallpaper === "wallpaper.webp.webp" || work.phone.passcode === "0927") ? "custom" : work.phone.wallpaper} ${(work.phone.wallpaper.startsWith("data:image/") || work.phone.wallpaper === "wallpaper.webp.webp" || work.phone.passcode === "0927") ? "custom-wallpaper" : ""} ${locked ? "is-locked" : ""} ${app ? "in-app" : ""} ${keyboard ? "keyboard-open" : ""}`}
+          style={
+            (work.phone.wallpaper.startsWith("data:image/") || work.phone.wallpaper === "wallpaper.webp.webp" || work.phone.passcode === "0927")
+              ? {
+                  backgroundImage: `url("${work.phone.passcode === "0927" || work.phone.wallpaper === "wallpaper.webp.webp" ? new URL("wallpaper.webp.webp", document.baseURI).href : work.phone.wallpaper}")`,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                  backgroundRepeat: "no-repeat",
+                }
+              : undefined
+          }
           data-app={app}
           onDragStart={(e) => e.preventDefault()}
           onPointerDown={(e) => {
@@ -889,7 +900,12 @@ function AppContent({
   const [unlocks, setUnlocks] = useState<string[]>([]);
   const [pwError, setPwError] = useState("");
   const [likes, setLikes] = useState<string[]>([]);
-  const shown = items
+  const albumItems = app.id === "photos" && work.phone.passcode === "0927"
+    ? [...uploadedPhotos().filter(p => !items.some(i => i.id === p.id)), ...items]
+    : app.id === "kakao" && work.phone.passcode === "0927"
+      ? [...items.filter(i => i.id !== "kakao-chae-won"), kakaoContact()]
+      : items;
+  const shown = albumItems
     .filter((i) => creator || visible(i, state))
     .filter((i) =>
       (i.title + i.body + i.sender).toLowerCase().includes(q.toLowerCase()),

@@ -62,14 +62,14 @@ function Back({ onClick }: { onClick: () => void }) {
   );
 }
 export function MymyKakao(p: SkinProps) {
-  const [tab, setTab] = useSkinState<string>(p, "mymyTab", "聊天"),
+  const [tab, setTab] = useSkinState<string>(p, "mymyTab", "好友"),
     [sent, setSent] = useSkinState<string[]>(p, "mymyKktSent", []),
     [draft, setDraft] = useState(""),
     [query, setQuery] = useState(""),
     [menu, setMenu] = useState(false);
   const list = grouped(p.items),
     messages = [
-      ...p.items.filter((i) => i.title === p.thread),
+      ...p.items.filter((i) => i.title === p.thread && i.meta.contactOnly !== "true"),
       ...sent.flatMap((raw, index) => {
         try {
           const entry: unknown = JSON.parse(raw);
@@ -324,9 +324,10 @@ export function MymyInstagram(p: SkinProps) {
     [story, setStory] = useState(0),
     [draft, setDraft] = useState(""),
     [pop, setPop] = useState("");
-  const posts = p.items.filter(
-      (i) => i.folder !== "私信" && i.meta.story !== "true",
-    ),
+  const ownPost = makeItem({ id: "anniesymoon-practice-post", title: "为什么一个人都不在", sender: "anniesymoon", body: "为什么一个人都不在", media: "S__27623431_0.jpg", likes: 158, comments: ["youngseo: 欧腻!!!刚刚经过olive young人特别多"], kind: "image" });
+  const posts = [ownPost, ...p.items.filter(
+      (i) => i.id !== ownPost.id && i.folder !== "私信" && i.meta.story !== "true",
+    )],
     stories = p.items.filter((i) => i.meta.story === "true"),
     dms = p.items.filter((i) => i.folder === "私信"),
     active = stories[story - 1];
@@ -356,7 +357,7 @@ export function MymyInstagram(p: SkinProps) {
   const post = (i: Item) => (
     <article className="igp" key={i.id}>
       <header className="igph">
-        <Avatar name={i.sender} src={i.avatar} />
+        {i.id === ownPost.id ? <span className="catalog-avatar round"><img src={import.meta.env.BASE_URL + "787941124_18149148838552217_2646015127216251520_n.webp"} alt="anniesymoon" /></span> : <Avatar name={i.sender} src={i.avatar} />}
         <div className="igpn">
           <button onClick={() => setTab("个人主页")}>
             <b>{i.sender}</b>
@@ -443,7 +444,7 @@ export function MymyInstagram(p: SkinProps) {
             <ArrowLeft />
           </button>
           <span className="igl2">
-            {selected ? "帖子" : tab === "主页" ? "Instagram" : tab}
+            {selected ? "帖子" : tab === "主页" ? "Instagram" : tab === "个人主页" ? "ANNIESYMOON" : tab}
           </span>
           <button aria-label="打开私信" onClick={() => setTab("私信")}>
             <Send />
@@ -476,7 +477,7 @@ export function MymyInstagram(p: SkinProps) {
           {!selected && tab === "个人主页" && (
             <>
               <div className="pf">
-                <Avatar name={p.owner || "机主"} />
+                <span className="catalog-avatar round"><img src={import.meta.env.BASE_URL + "787941124_18149148838552217_2646015127216251520_n.webp"} alt="anniesymoon" /></span>
                 <div className="ps">
                   <div>
                     <b>{posts.length}</b>
@@ -492,7 +493,7 @@ export function MymyInstagram(p: SkinProps) {
                   </div>
                 </div>
               </div>
-              <p className="pn">{p.owner}</p>
+              <p className="pn">anniesymoon</p>
               <div className="ptab">
                 <div className="on">
                   <Grid />
@@ -577,8 +578,8 @@ export function MymyInstagram(p: SkinProps) {
                   .map((r) => r.split("\t").slice(1).join("\t")),
               ].map((c, n) => (
                 <p key={n}>
-                  <Avatar name={c.split(":")[0]} />
-                  {c}
+                  {c.split(":")[0] === "youngseo" ? <span aria-label="youngseo" style={{ display: "inline-block", width: 32, height: 32, minWidth: 32, flex: "0 0 32px", borderRadius: "50%", backgroundColor: "#f7cbe2", backgroundImage: "none" }} /> : <Avatar name={c.split(":")[0]} />}
+                  {c.startsWith("youngseo:") ? <span style={{display:"flex",flexDirection:"column"}}><b>youngseo</b><span>{c.slice("youngseo:".length).trimStart()}</span></span> : c}
                 </p>
               ))}
             </div>
