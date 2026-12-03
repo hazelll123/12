@@ -4,6 +4,9 @@ import storyTemplate from "../stories/template/story.json";
 export function uploadedPhotos() {
   return ["S__27623430_0.jpg","S__27623431_0.jpg","S__27623433_0.jpg","S__27623429_0.jpg","S__27623432_0.jpg","S__27623428_0.jpg","wallpaper.webp.jpg"].map((media, i) => makeItem({ id: "uploaded-photo-" + i, title: "照片 " + (i + 1), body: "", kind: "image", media }));
 }
+export function kakaoContact() {
+  return makeItem({ id: "kakao-chae-won", title: "이채원", sender: "이채원", avatar: "S__27623434.webp", body: "", time: "", meta: { contactOnly: "true" } });
+}
 export function createWork(title = "雨停之前"): Work {
   const w: Work = {
     formatVersion: 1,
@@ -29,6 +32,7 @@ export function createWork(title = "雨停之前"): Work {
       name: a.name,
       installed: [
         "appstore",
+        "kakao",
         "phone",
         "messages",
         "photos",
@@ -41,6 +45,7 @@ export function createWork(title = "雨停之前"): Work {
       folder:
         ![
           "appstore",
+          "kakao",
           "wechat",
           "photos",
           "notes",
@@ -90,6 +95,7 @@ export function createWork(title = "雨停之前"): Work {
         folder: a.tabs[0],
       }),
     ];
+  w.data.kakao = [kakaoContact()];
   w.data.wechat = [
     makeItem({
       id: "wx1",
