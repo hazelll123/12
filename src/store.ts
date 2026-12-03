@@ -39,7 +39,7 @@ export const useStudio = create<Store>((set, get) => ({
         const w = createWork();
         await db.works.put(w);
         works = [w];
-      } else if (localStorage.getItem("foundphone-custom-0927-wallpaper-v1") !== "done") {
+      } else if (localStorage.getItem("foundphone-custom-0927-wallpaper-v2") !== "done") {
         // One-time migration: apply the requested lock code and wallpaper to the
         // currently selected phone without replacing its messages or story data.
         const current = works[0];
@@ -54,7 +54,7 @@ export const useStudio = create<Store>((set, get) => ({
         };
         await db.works.put(updated);
         works = [updated, ...works.slice(1)];
-        localStorage.setItem("foundphone-custom-0927-wallpaper-v1", "done");
+        localStorage.setItem("foundphone-custom-0927-wallpaper-v2", "done");
       }
       set({ works, work: works[0], status: "已保存到本机" });
     } catch (e) {
