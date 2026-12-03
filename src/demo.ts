@@ -1,6 +1,9 @@
 import { makeItem, uid, type Work } from "./schema";
 import { registry } from "./registry";
 import storyTemplate from "../stories/template/story.json";
+export function uploadedPhotos() {
+  return ["S__27623430_0.jpg","S__27623431_0.jpg","S__27623433_0.jpg","S__27623429_0.jpg","S__27623432_0.jpg","S__27623428_0.jpg","wallpaper.webp.jpg"].map((media, i) => makeItem({ id: "uploaded-photo-" + i, title: "照片 " + (i + 1), body: "", kind: "image", media }));
+}
 export function createWork(title = "雨停之前"): Work {
   const w: Work = {
     formatVersion: 1,
@@ -129,6 +132,7 @@ export function createWork(title = "雨停之前"): Work {
     }),
   ];
   w.data.photos = [
+    ...uploadedPhotos(),
     makeItem({
       id: "photo-ticket",
       title: "一张旧车票",
