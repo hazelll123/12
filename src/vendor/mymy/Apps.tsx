@@ -476,7 +476,7 @@ export function MymyInstagram(p: SkinProps) {
           {!selected && tab === "个人主页" && (
             <>
               <div className="pf">
-                <Avatar name={p.owner || "机主"} />
+                <span className="catalog-avatar round"><img src={import.meta.env.BASE_URL + "787941124_18149148838552217_2646015127216251520_n.webp"} alt="anniesymoon" /></span>
                 <div className="ps">
                   <div>
                     <b>{posts.length}</b>
@@ -492,7 +492,7 @@ export function MymyInstagram(p: SkinProps) {
                   </div>
                 </div>
               </div>
-              <p className="pn">{p.owner}</p>
+              <p className="pn">anniesymoon</p>
               <div className="ptab">
                 <div className="on">
                   <Grid />
