@@ -32,7 +32,6 @@ export function createWork(title = "雨停之前"): Work {
       name: a.name,
       installed: [
         "appstore",
-        "kakao",
         "phone",
         "messages",
         "photos",
