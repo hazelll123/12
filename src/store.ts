@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { createWork, createEmptyWork, uploadedPhotos } from "./demo";
+import { createWork, createEmptyWork, uploadedPhotos, kakaoContact } from "./demo";
 import { uid, validateWork, type Work } from "./schema";
 import { db } from "./persistence";
 import storyTemplate from "../stories/template/story.json";
@@ -63,6 +63,14 @@ export const useStudio = create<Store>((set, get) => ({
         await db.works.put(updated);
         works = [updated, ...works.slice(1)];
         localStorage.setItem("foundphone-album-v1", "done");
+      }
+      if (localStorage.getItem("foundphone-kakao-contact-v1") !== "done") {
+        const current = works[0];
+        const contacts = current.data.kakao ?? [];
+        const updated = { ...current, apps: current.apps.map(a => a.id === "kakao" ? { ...a, installed: true, visible: true, folder: "" } : a), data: { ...current.data, kakao: [...contacts.filter(i => i.id !== "kakao-first" && i.id !== "kakao-chae-won"), kakaoContact()] } };
+        await db.works.put(updated);
+        works = [updated, ...works.slice(1)];
+        localStorage.setItem("foundphone-kakao-contact-v1", "done");
       }
       set({ works, work: works[0], status: "已保存到本机" });
     } catch (e) {
