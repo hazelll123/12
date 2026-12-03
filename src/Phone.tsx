@@ -318,11 +318,11 @@ function PhoneRuntime({
     >
       <KeyboardContext.Provider value={setKeyboard}>
         <div
-          className={`phone-screen wallpaper-${work.phone.wallpaper.startsWith("data:image/") ? "custom" : work.phone.wallpaper} ${work.phone.wallpaper.startsWith("data:image/") ? "custom-wallpaper" : ""} ${locked ? "is-locked" : ""} ${app ? "in-app" : ""} ${keyboard ? "keyboard-open" : ""}`}
+          className={`phone-screen wallpaper-${(work.phone.wallpaper.startsWith("data:image/") || work.phone.wallpaper === "wallpaper.webp.webp") ? "custom" : work.phone.wallpaper} ${(work.phone.wallpaper.startsWith("data:image/") || work.phone.wallpaper === "wallpaper.webp.webp") ? "custom-wallpaper" : ""} ${locked ? "is-locked" : ""} ${app ? "in-app" : ""} ${keyboard ? "keyboard-open" : ""}`}
           style={
-            work.phone.wallpaper.startsWith("data:image/")
+            (work.phone.wallpaper.startsWith("data:image/") || work.phone.wallpaper === "wallpaper.webp.webp")
               ? {
-                  backgroundImage: `url("${work.phone.wallpaper}")`,
+                  backgroundImage: `url("${work.phone.wallpaper === "wallpaper.webp.webp" ? import.meta.env.BASE_URL + "wallpaper.webp.webp" : work.phone.wallpaper}")`,
                   backgroundSize: "cover",
                   backgroundPosition: "center",
                   backgroundRepeat: "no-repeat",
