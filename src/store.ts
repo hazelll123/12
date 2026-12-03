@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { createWork, createEmptyWork } from "./demo";
+import { createWork, createEmptyWork, uploadedPhotos } from "./demo";
 import { uid, validateWork, type Work } from "./schema";
 import { db } from "./persistence";
 import storyTemplate from "../stories/template/story.json";
@@ -55,6 +55,14 @@ export const useStudio = create<Store>((set, get) => ({
         await db.works.put(updated);
         works = [updated, ...works.slice(1)];
         localStorage.setItem("foundphone-custom-0927-wallpaper-v2", "done");
+      }
+      if (localStorage.getItem("foundphone-album-v1") !== "done") {
+        const current = works[0];
+        const photos = current.data.photos ?? [];
+        const updated = { ...current, data: { ...current.data, photos: [...uploadedPhotos().filter(p => !photos.some(old => old.id === p.id)), ...photos] } };
+        await db.works.put(updated);
+        works = [updated, ...works.slice(1)];
+        localStorage.setItem("foundphone-album-v1", "done");
       }
       set({ works, work: works[0], status: "已保存到本机" });
     } catch (e) {
