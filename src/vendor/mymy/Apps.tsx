@@ -579,7 +579,7 @@ export function MymyInstagram(p: SkinProps) {
               ].map((c, n) => (
                 <p key={n}>
                   {c.split(":")[0] === "youngseo" ? <span aria-label="youngseo" style={{ display: "inline-block", width: 32, height: 32, minWidth: 32, flex: "0 0 32px", borderRadius: "50%", backgroundColor: "#f7cbe2", backgroundImage: "none" }} /> : <Avatar name={c.split(":")[0]} />}
-                  {c}
+                  {c.startsWith("youngseo:") ? <span><b>youngseo</b> {c.slice("youngseo:".length).trimStart()}</span> : c}
                 </p>
               ))}
             </div>
