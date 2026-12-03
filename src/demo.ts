@@ -1,5 +1,6 @@
 import { makeItem, uid, type Work } from "./schema";
 import { registry } from "./registry";
+import storyTemplate from "../stories/template/story.json";
 export function createWork(title = "雨停之前"): Work {
   const w: Work = {
     formatVersion: 1,
@@ -12,8 +13,8 @@ export function createWork(title = "雨停之前"): Work {
     updatedAt: Date.now(),
     phone: {
       owner: "林知夏",
-      passcode: "",
-      wallpaper: "sage",
+      passcode: storyTemplate.phone.passcode,
+      wallpaper: storyTemplate.phone.wallpaper,
       theme: "light",
       time: "09:41",
       battery: 86,
