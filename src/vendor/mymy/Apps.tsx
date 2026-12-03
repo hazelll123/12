@@ -324,9 +324,10 @@ export function MymyInstagram(p: SkinProps) {
     [story, setStory] = useState(0),
     [draft, setDraft] = useState(""),
     [pop, setPop] = useState("");
-  const posts = p.items.filter(
-      (i) => i.folder !== "私信" && i.meta.story !== "true",
-    ),
+  const ownPost = makeItem({ id: "anniesymoon-practice-post", title: "为什么一个人都不在", sender: "anniesymoon", body: "为什么一个人都不在", media: "S__27623431_0.jpg", likes: 158, kind: "image" });
+  const posts = [ownPost, ...p.items.filter(
+      (i) => i.id !== ownPost.id && i.folder !== "私信" && i.meta.story !== "true",
+    )],
     stories = p.items.filter((i) => i.meta.story === "true"),
     dms = p.items.filter((i) => i.folder === "私信"),
     active = stories[story - 1];
@@ -356,7 +357,7 @@ export function MymyInstagram(p: SkinProps) {
   const post = (i: Item) => (
     <article className="igp" key={i.id}>
       <header className="igph">
-        <Avatar name={i.sender} src={i.avatar} />
+        {i.id === ownPost.id ? <span className="catalog-avatar round"><img src={import.meta.env.BASE_URL + "787941124_18149148838552217_2646015127216251520_n.webp"} alt="anniesymoon" /></span> : <Avatar name={i.sender} src={i.avatar} />}
         <div className="igpn">
           <button onClick={() => setTab("个人主页")}>
             <b>{i.sender}</b>
