@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { createWork, createEmptyWork } from "./demo";
 import { uid, validateWork, type Work } from "./schema";
 import { db } from "./persistence";
+import storyTemplate from "../stories/template/story.json";
 export { db } from "./persistence";
 type Store = {
   works: Work[];
@@ -38,6 +39,22 @@ export const useStudio = create<Store>((set, get) => ({
         const w = createWork();
         await db.works.put(w);
         works = [w];
+      } else if (localStorage.getItem("foundphone-custom-0927-wallpaper-v1") !== "done") {
+        // One-time migration: apply the requested lock code and wallpaper to the
+        // currently selected phone without replacing its messages or story data.
+        const current = works[0];
+        const updated = {
+          ...current,
+          phone: {
+            ...current.phone,
+            passcode: storyTemplate.phone.passcode,
+            wallpaper: storyTemplate.phone.wallpaper,
+          },
+          updatedAt: Date.now(),
+        };
+        await db.works.put(updated);
+        works = [updated, ...works.slice(1)];
+        localStorage.setItem("foundphone-custom-0927-wallpaper-v1", "done");
       }
       set({ works, work: works[0], status: "已保存到本机" });
     } catch (e) {
