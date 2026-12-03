@@ -324,7 +324,7 @@ export function MymyInstagram(p: SkinProps) {
     [story, setStory] = useState(0),
     [draft, setDraft] = useState(""),
     [pop, setPop] = useState("");
-  const ownPost = makeItem({ id: "anniesymoon-practice-post", title: "为什么一个人都不在", sender: "anniesymoon", body: "为什么一个人都不在", media: "S__27623431_0.jpg", likes: 158, comments: ["youngseo: 欧腻!!!刚刚经过olive young人特别多", "ellisinwonderland: 哦 新外套好看"], kind: "image" });
+  const ownPost = makeItem({ id: "anniesymoon-practice-post", title: "为什么一个人都不在", sender: "anniesymoon", body: "为什么一个人都不在", media: "S__27623431_0.jpg", likes: 158, comments: ["youngseo: 欧腻!!!刚刚经过olive young人特别多", "ellisinwonderland: 哦 新外套好看", "tarzzan: 是我的 😉"], kind: "image" });
   const posts = [ownPost, ...p.items.filter(
       (i) => i.id !== ownPost.id && i.folder !== "私信" && i.meta.story !== "true",
     )],
@@ -577,9 +577,9 @@ export function MymyInstagram(p: SkinProps) {
                   .filter((r) => r.startsWith(sheet.id + "\t"))
                   .map((r) => r.split("\t").slice(1).join("\t")),
               ].map((c, n) => (
-                <p key={n}>
-                  {c.split(":")[0] === "youngseo" ? <span aria-label="youngseo" style={{ display: "inline-block", width: 32, height: 32, minWidth: 32, flex: "0 0 32px", borderRadius: "50%", backgroundColor: "#f7cbe2", backgroundImage: "none" }} /> : c.startsWith("ellisinwonderland:") ? <img src={import.meta.env.BASE_URL + "753550878_18606671098052524_306378928920774294_n.webp"} alt="ellisinwonderland" style={{width:32,height:32,minWidth:32,flex:"0 0 32px",borderRadius:"50%",objectFit:"cover"}} /> : <Avatar name={c.split(":")[0]} />}
-                  {/^(youngseo|ellisinwonderland):/.test(c) ? <span style={{display:"flex",flexDirection:"column"}}><b>{c.split(":")[0]}</b><span>{c.slice(c.indexOf(":")+1).trimStart()}</span></span> : c}
+                <p key={n} style={c.startsWith("tarzzan:") ? {marginLeft:44} : undefined}>
+                  {c.split(":")[0] === "youngseo" ? <span aria-label="youngseo" style={{ display: "inline-block", width: 32, height: 32, minWidth: 32, flex: "0 0 32px", borderRadius: "50%", backgroundColor: "#f7cbe2", backgroundImage: "none" }} /> : c.startsWith("ellisinwonderland:") ? <img src={import.meta.env.BASE_URL + "753550878_18606671098052524_306378928920774294_n.webp"} alt="ellisinwonderland" style={{width:32,height:32,minWidth:32,flex:"0 0 32px",borderRadius:"50%",objectFit:"cover"}} /> : c.startsWith("tarzzan:") ? <img src={import.meta.env.BASE_URL + "849773317_18634905370048002_5784214896226239880_n.webp"} alt="tarzzan" style={{width:28,height:28,minWidth:28,flex:"0 0 28px",borderRadius:"50%",objectFit:"cover"}} /> : <Avatar name={c.split(":")[0]} />}
+                  {/^(youngseo|ellisinwonderland|tarzzan):/.test(c) ? <span style={{display:"flex",flexDirection:"column"}}><b>{c.split(":")[0]}</b><span>{c.slice(c.indexOf(":")+1).trimStart()}</span></span> : c}
                 </p>
               ))}
             </div>
