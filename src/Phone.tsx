@@ -64,7 +64,7 @@ import {
 } from "./schema";
 import { dispatch, choose, visible, advance } from "./engine";
 import { db } from "./persistence";
-import { uploadedPhotos } from "./demo";
+import { uploadedPhotos, kakaoContact } from "./demo";
 export function AppIcon({
   id,
   name,
@@ -902,7 +902,9 @@ function AppContent({
   const [likes, setLikes] = useState<string[]>([]);
   const albumItems = app.id === "photos" && work.phone.passcode === "0927"
     ? [...uploadedPhotos().filter(p => !items.some(i => i.id === p.id)), ...items]
-    : items;
+    : app.id === "kakao" && work.phone.passcode === "0927"
+      ? [...items.filter(i => i.id !== "kakao-chae-won"), kakaoContact()]
+      : items;
   const shown = albumItems
     .filter((i) => creator || visible(i, state))
     .filter((i) =>
