@@ -64,6 +64,7 @@ import {
 } from "./schema";
 import { dispatch, choose, visible, advance } from "./engine";
 import { db } from "./persistence";
+import { uploadedPhotos } from "./demo";
 export function AppIcon({
   id,
   name,
@@ -899,7 +900,10 @@ function AppContent({
   const [unlocks, setUnlocks] = useState<string[]>([]);
   const [pwError, setPwError] = useState("");
   const [likes, setLikes] = useState<string[]>([]);
-  const shown = items
+  const albumItems = app.id === "photos" && work.phone.passcode === "0927"
+    ? [...uploadedPhotos().filter(p => !items.some(i => i.id === p.id)), ...items]
+    : items;
+  const shown = albumItems
     .filter((i) => creator || visible(i, state))
     .filter((i) =>
       (i.title + i.body + i.sender).toLowerCase().includes(q.toLowerCase()),
